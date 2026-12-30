@@ -72,13 +72,12 @@ func generate() -> void:
 	gift_types.shuffle()
 	
 	# place stuff in the water
-	var gifts_per_chunk = round(num_gifts / float(num_chunks))
 	var obstacles_per_chunk = round(num_obstacles / float(num_chunks))
 	
 	for i in range(num_chunks):
 		var rect := Rect2(i*Vector2(chunk_size.x, 0), chunk_size)
 		
-		for g in range(gifts_per_chunk):
+		for g in range(roundi(gift_types.size() / float(num_chunks - i))):
 			place_gift(rect, gift_types.pop_back())
 		
 		for o in range(obstacles_per_chunk):
