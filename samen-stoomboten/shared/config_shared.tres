@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ConfigSharedData" load_steps=22 format=3 uid="uid://dqqwvgnpvim5n"]
+[gd_resource type="Resource" script_class="ObgConfigSystemData" load_steps=22 format=3 uid="uid://dqqwvgnpvim5n"]
 
 [ext_resource type="Texture2D" uid="uid://b7b3swg3h06jq" path="res://samen-stoomboten/ui/bg_image.png" id="1_8bcak"]
 [ext_resource type="FontFile" uid="uid://crq2bmbd60bmo" path="res://samen-stoomboten/ui/fonts/body_black.otf" id="1_jff45"]
-[ext_resource type="Script" uid="uid://dui163ptds6sq" path="res://one-button-framework/tools/config/config_shared_data.gd" id="1_pf08h"]
+[ext_resource type="Script" uid="uid://dui163ptds6sq" path="res://one-button-framework/settings/config_system_data.gd" id="1_pf08h"]
 [ext_resource type="AudioStream" uid="uid://q3kakou8qlxp" path="res://samen-stoomboten/shared/theme_song.mp3" id="1_ub74n"]
 [ext_resource type="AudioStream" uid="uid://cfe2jylsp4enn" path="res://one-button-framework/audio/sfx/ui_click.mp3" id="2_fjjhe"]
 [ext_resource type="Script" uid="uid://bk8734ulnri1t" path="res://one-button-framework/settings/setting_tab.gd" id="2_ipfia"]
@@ -20,7 +20,7 @@
 [ext_resource type="Resource" uid="uid://rof0eke27qbk" path="res://one-button-framework/settings/default/theme/tab_theme.tres" id="13_1vc01"]
 [ext_resource type="Texture2D" uid="uid://cbue28i4wsoti" path="res://one-button-framework/theme/textures/icon_reset.tres" id="13_blxwe"]
 [ext_resource type="Texture2D" uid="uid://bex3uoa5xtsv8" path="res://one-button-framework/theme/textures/icon_settings.tres" id="14_iegkw"]
-[ext_resource type="Script" uid="uid://b8gcpdtp867fe" path="res://one-button-framework/theme/tutorial/tutorial_stage.gd" id="15_pjx57"]
+[ext_resource type="Script" uid="uid://b8gcpdtp867fe" path="res://one-button-framework/screens/tutorial/tutorial_stage.gd" id="15_pjx57"]
 
 [resource]
 script = ExtResource("1_pf08h")

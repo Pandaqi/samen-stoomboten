@@ -1,9 +1,9 @@
 [gd_scene load_steps=53 format=3 uid="uid://dfx4jfjdgb1bo"]
 
 [ext_resource type="Script" uid="uid://etlf0pw8dpks" path="res://samen-stoomboten/main.gd" id="1_xwbea"]
-[ext_resource type="PackedScene" uid="uid://bh45dk7j8ubl3" path="res://one-button-framework/tools/players/player_spawner.tscn" id="2_xng78"]
+[ext_resource type="Script" path="res://one-button-framework/core/players/player_spawner.gd" id="2_xng78"]
 [ext_resource type="PackedScene" uid="uid://dn7g2jfclep18" path="res://samen-stoomboten/player/player.tscn" id="2_xwbea"]
-[ext_resource type="Resource" uid="uid://cqn477x4eqflj" path="res://one-button-framework/tools/players/player_data.tres" id="3_v45t5"]
+[ext_resource type="Resource" uid="uid://cqn477x4eqflj" path="res://one-button-framework/core/players/player_data.tres" id="3_v45t5"]
 [ext_resource type="Script" uid="uid://iifbsghejpcv" path="res://samen-stoomboten/boat/boat.gd" id="5_2lr7a"]
 [ext_resource type="Texture2D" uid="uid://bvjuy2gfiyaid" path="res://samen-stoomboten/boat/stoomboot.webp" id="5_ccyv6"]
 [ext_resource type="PackedScene" uid="uid://cqj81oyms0c7s" path="res://samen-stoomboten/boat/arrow.tscn" id="7_1i7mk"]
@@ -362,7 +362,9 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1.347661e-06, 0.8748613, 0.8783399, 1)
 
-[node name="PlayerSpawner" parent="." unique_id=940017025 instance=ExtResource("2_xng78")]
+[node name="PlayerSpawner" type="Node2D" parent="." unique_id=940017025]
+script = ExtResource("2_xng78")
+player_data = ExtResource("3_v45t5")
 player_scene = ExtResource("2_xwbea")
 
 [node name="Map" type="Node2D" parent="." unique_id=2035257427 node_paths=PackedStringArray("boat", "ui")]

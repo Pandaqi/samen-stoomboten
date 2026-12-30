@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-OneButton="*uid://b5unykew3rfwt"
+OneButton="*res://one-button-framework/core/state/global.tscn"
 
 [display]
 

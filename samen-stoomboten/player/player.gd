@@ -1,4 +1,4 @@
-extends Node2D
+extends ObgPlayerSystem
 class_name Player
 
 var is_moving := false
