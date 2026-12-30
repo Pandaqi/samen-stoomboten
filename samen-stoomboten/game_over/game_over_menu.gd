@@ -28,7 +28,7 @@ func activate():
 
 func _on_backward_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://pq-obg/game_loop/menu/menu.tscn")
+	get_tree().change_scene_to_file("res://one-button-framework/screens/menu/menu.tscn")
 
 func _on_forward_pressed() -> void:
 	get_tree().paused = false

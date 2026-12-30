@@ -4,14 +4,14 @@ class_name Player
 var is_moving := false
 var arrows : Array[Arrow] = []
 
-@export var input : ModuleInput
+@export var input : ObgModuleInput
 
 func _ready() -> void:
 	input.pressed.connect(_on_pressed)
 	input.released.connect(_on_released)
 
 func get_speed() -> float:
-	return Global.config.boat_player_speed
+	return OneButton.config.boat_player_speed
 
 func _on_pressed() -> void:
 	is_moving = true

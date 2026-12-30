@@ -59,10 +59,10 @@ func _process(delta: float) -> void:
 	move_to_target(delta)
 
 func get_speed() -> float:
-	return Global.config.gift_float_speed
+	return OneButton.config.gift_float_speed
 
 func get_radius() -> float:
-	return Global.config.gift_float_radius
+	return OneButton.config.gift_float_radius
 
 func move_to_target(delta:float) -> void:
 	if target.length() <= 0.01: pick_target()
