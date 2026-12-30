@@ -1,0 +1,619 @@
+[gd_scene load_steps=53 format=3 uid="uid://dfx4jfjdgb1bo"]
+
+[ext_resource type="Script" uid="uid://etlf0pw8dpks" path="res://samen-stoomboten/main.gd" id="1_xwbea"]
+[ext_resource type="PackedScene" uid="uid://bh45dk7j8ubl3" path="res://pq-obg/tools/players/player_spawner.tscn" id="2_xng78"]
+[ext_resource type="PackedScene" uid="uid://dn7g2jfclep18" path="res://samen-stoomboten/player/player.tscn" id="2_xwbea"]
+[ext_resource type="Resource" uid="uid://cqn477x4eqflj" path="res://pq-obg/tools/players/player_data.tres" id="3_v45t5"]
+[ext_resource type="Script" uid="uid://iifbsghejpcv" path="res://samen-stoomboten/boat/boat.gd" id="5_2lr7a"]
+[ext_resource type="Texture2D" uid="uid://bvjuy2gfiyaid" path="res://samen-stoomboten/boat/stoomboot.webp" id="5_ccyv6"]
+[ext_resource type="PackedScene" uid="uid://cqj81oyms0c7s" path="res://samen-stoomboten/boat/arrow.tscn" id="7_1i7mk"]
+[ext_resource type="Script" uid="uid://h24y60ceg8ri" path="res://samen-stoomboten/boat/module_collider.gd" id="8_76csb"]
+[ext_resource type="Script" uid="uid://cs3muutjej8yc" path="res://samen-stoomboten/map/map.gd" id="8_ktfvn"]
+[ext_resource type="PackedScene" uid="uid://c1jxins265xwr" path="res://samen-stoomboten/map/gift/gift.tscn" id="9_11fih"]
+[ext_resource type="Resource" uid="uid://dsc3sxbvjf0hi" path="res://samen-stoomboten/map/map_data.tres" id="9_gi08c"]
+[ext_resource type="Script" uid="uid://cm1nrb2p83rl8" path="res://samen-stoomboten/map/camera.gd" id="9_jdhg8"]
+[ext_resource type="Script" uid="uid://dyrsjs7xgrhjq" path="res://samen-stoomboten/boat/module_gifts.gd" id="9_xwjm6"]
+[ext_resource type="PackedScene" uid="uid://d3tvtcu27fhwm" path="res://samen-stoomboten/map/obstacle/obstacle.tscn" id="10_76csb"]
+[ext_resource type="PackedScene" uid="uid://ck85k1tbyif1j" path="res://samen-stoomboten/map/finish/finish.tscn" id="12_7xrjc"]
+[ext_resource type="AudioStream" uid="uid://ddlk5cbw86ffp" path="res://samen-stoomboten/boat/bounce_hit.mp3" id="13_mq5yu"]
+[ext_resource type="Script" uid="uid://cuo58m8732osp" path="res://samen-stoomboten/boat/module_visuals.gd" id="13_rxg8p"]
+[ext_resource type="Script" uid="uid://blhx0yhash4rp" path="res://samen-stoomboten/boat/module_compass.gd" id="14_xng78"]
+[ext_resource type="AudioStream" uid="uid://caiqbtyebsjat" path="res://samen-stoomboten/boat/gift_grab.mp3" id="15_1pwly"]
+[ext_resource type="PackedScene" uid="uid://c3mew7u5cevle" path="res://pq-obg/state/state.tscn" id="15_k6u8g"]
+[ext_resource type="PackedScene" uid="uid://ddvxcb0184duu" path="res://samen-stoomboten/boat/compass_indicator.tscn" id="15_kelc7"]
+[ext_resource type="AudioStream" uid="uid://c6yay6j7prkxw" path="res://samen-stoomboten/boat/gift_lose.mp3" id="16_ve73r"]
+[ext_resource type="Texture2D" uid="uid://bb0xm2dgcpo8m" path="res://samen-stoomboten/boat/white_circle.tres" id="17_xng78"]
+[ext_resource type="Texture2D" uid="uid://bq30jmlxewohk" path="res://samen-stoomboten/ui/staf-back.webp" id="18_agstb"]
+[ext_resource type="Script" uid="uid://b4xlx5a2ve4mx" path="res://samen-stoomboten/ui/ui.gd" id="18_ccyv6"]
+[ext_resource type="Texture2D" uid="uid://cg0sp4j7g0hc4" path="res://samen-stoomboten/ui/staf-front.webp" id="19_ccyv6"]
+[ext_resource type="Texture2D" uid="uid://i3krb5yjl1fy" path="res://samen-stoomboten/ui/staf-mid.webp" id="20_rxg8p"]
+[ext_resource type="Script" uid="uid://3lqbepdqcp0r" path="res://samen-stoomboten/boat/module_audio.gd" id="20_yjdao"]
+[ext_resource type="PackedScene" uid="uid://v86e6jsutbpa" path="res://samen-stoomboten/shared/asset_sprite.tscn" id="21_hrw0s"]
+[ext_resource type="FontFile" uid="uid://r4wr5f23gxn5" path="res://samen-stoomboten/ui/fonts/heading.otf" id="24_hrw0s"]
+[ext_resource type="AudioStream" uid="uid://cc63gc5h6l8gh" path="res://samen-stoomboten/boat/steam_engine.mp3" id="24_w63bb"]
+[ext_resource type="AudioStream" uid="uid://p7l7shadn24l" path="res://samen-stoomboten/boat/finish_cheers.mp3" id="25_1pwly"]
+[ext_resource type="AudioStream" uid="uid://cknt0u4nrhq67" path="res://samen-stoomboten/boat/water_slosh.mp3" id="25_a7puu"]
+[ext_resource type="PackedScene" uid="uid://nk31em7vq05f" path="res://pq-obg/ui/button_instructions/button_instructions.tscn" id="30_gi08c"]
+[ext_resource type="PackedScene" uid="uid://bm52gxys3unnf" path="res://samen-stoomboten/game_over/game_over_menu.tscn" id="33_g6i0m"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_11fih"]
+bounce = 1.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rxg8p"]
+radius = 23.0
+height = 120.0
+
+[sub_resource type="Curve" id="Curve_kelc7"]
+_data = [Vector2(0.008064516, 1), 0.0, 2.0044491, 0, 0, Vector2(1, 0), 0.19890815, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_yjdao"]
+offsets = PackedFloat32Array(0, 0.49710983, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9647059, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_hrw0s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteContainer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4rd1r"]
+resource_name = "boat_float"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.4033333, 0.50333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 2), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteContainer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.4033333, 0.50333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.12217305, 0.034906585, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lxryk"]
+_data = {
+&"RESET": SubResource("Animation_hrw0s"),
+&"boat_float": SubResource("Animation_4rd1r")
+}
+
+[sub_resource type="Animation" id="Animation_kelc7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Water/Bubble:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-31, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/Water/Bubble2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(22, 33)]
+}
+
+[sub_resource type="Animation" id="Animation_yjdao"]
+resource_name = "water_cover"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Water/Bubble:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.32263532, 0.5761345, 0.852679),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-31, 32), Vector2(-32, 20), Vector2(-36, 38), Vector2(-13, 39)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/Water/Bubble2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.32263532, 0.5761345, 0.852679),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(22, 33), Vector2(25, 39), Vector2(18, 31), Vector2(27, 45)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jkg0x"]
+_data = {
+&"RESET": SubResource("Animation_kelc7"),
+&"water_cover": SubResource("Animation_yjdao")
+}
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_kelc7"]
+
+[sub_resource type="Animation" id="Animation_ccyv6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-4.544922, -7.576172)]
+}
+
+[sub_resource type="Animation" id="Animation_rxg8p"]
+resource_name = "boat_bob"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-4.544922, -7.576172), Vector2(-3.5, -9), Vector2(-4.544922, -7.576172)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hrw0s"]
+_data = {
+&"RESET": SubResource("Animation_ccyv6"),
+&"boat_bob": SubResource("Animation_rxg8p")
+}
+
+[sub_resource type="Animation" id="Animation_ayi0h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Staff/Gift:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-179.99998, -11.000002)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Staff/GiftCounter:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-178.66667, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Staff/Gift:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.13572301]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Staff/GiftCounter:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Staff/GiftCounter:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3fh5a"]
+resource_name = "gifts_change"
+length = 0.37
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Staff/Gift:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.23333333, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-179.99998, -11.000002), Vector2(-186.66666, -18.666668), Vector2(-170.66666, -1.3333521), Vector2(-179.99998, -11.000002)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Staff/GiftCounter:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.23333333, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-178.66667, 0), Vector2(-173.33334, -9.333334), Vector2(-180.00002, 8), Vector2(-178.66667, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Staff/Gift:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.23, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.13572301, -0.2904231, -0.010353863, -0.13613568]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Staff/GiftCounter:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.11, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.12160378, -0.105950125, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Staff/GiftCounter:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.37),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4rd1r"]
+_data = {
+&"RESET": SubResource("Animation_ayi0h"),
+&"gifts_change": SubResource("Animation_3fh5a")
+}
+
+[node name="Main" type="Node2D" unique_id=1012339941]
+script = ExtResource("1_xwbea")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=982345403]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=482515937]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1.347661e-06, 0.8748613, 0.8783399, 1)
+
+[node name="PlayerSpawner" parent="." unique_id=940017025 instance=ExtResource("2_xng78")]
+player_scene = ExtResource("2_xwbea")
+
+[node name="Map" type="Node2D" parent="." unique_id=2035257427 node_paths=PackedStringArray("boat", "ui")]
+y_sort_enabled = true
+script = ExtResource("8_ktfvn")
+gift_scene = ExtResource("9_11fih")
+obstacle_scene = ExtResource("10_76csb")
+finish_scene = ExtResource("12_7xrjc")
+map_data = ExtResource("9_gi08c")
+boat = NodePath("Boat")
+ui = NodePath("../UI")
+
+[node name="Boat" type="RigidBody2D" parent="Map" unique_id=1182241835 node_paths=PackedStringArray("arrow_container", "module_gifts", "module_visuals", "module_collider", "module_compass", "module_audio", "ui", "map_overlay")]
+position = Vector2(0, 325)
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_11fih")
+gravity_scale = 0.0
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 1.0
+script = ExtResource("5_2lr7a")
+player_data = ExtResource("3_v45t5")
+arrow_scene = ExtResource("7_1i7mk")
+arrow_container = NodePath("Arrows")
+module_gifts = NodePath("ModuleGifts")
+module_visuals = NodePath("ModuleVisuals")
+module_collider = NodePath("ModuleCollider")
+module_compass = NodePath("ModuleCompass")
+module_audio = NodePath("ModuleAudio")
+ui = NodePath("../../UI")
+map_overlay = NodePath("../../MapOverlay")
+
+[node name="Arrows" type="Node2D" parent="Map/Boat" unique_id=239573415]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Boat" unique_id=1930748269]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_rxg8p")
+
+[node name="ModuleCollider" type="Node2D" parent="Map/Boat" unique_id=1908503357]
+script = ExtResource("8_76csb")
+audio_bounce = ExtResource("13_mq5yu")
+
+[node name="ModuleGifts" type="Node2D" parent="Map/Boat" unique_id=536841193]
+script = ExtResource("9_xwjm6")
+map_data = ExtResource("9_gi08c")
+audio_gift_grab = ExtResource("15_1pwly")
+audio_gift_lose = ExtResource("16_ve73r")
+
+[node name="ModuleCompass" type="Node2D" parent="Map/Boat" unique_id=1232525735 node_paths=PackedStringArray("compass_container", "timer")]
+script = ExtResource("14_xng78")
+map_data = ExtResource("9_gi08c")
+compass_indicator = ExtResource("15_kelc7")
+compass_container = NodePath("Container")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="Map/Boat/ModuleCompass" unique_id=2031339303]
+one_shot = true
+
+[node name="Container" type="Node2D" parent="Map/Boat/ModuleCompass" unique_id=1061814123]
+
+[node name="ModuleVisuals" type="Node2D" parent="Map/Boat" unique_id=741150603 node_paths=PackedStringArray("sprite_container", "sprite", "anim_player", "anim_player_water")]
+script = ExtResource("13_rxg8p")
+sprite_container = NodePath("SpriteContainer")
+sprite = NodePath("SpriteContainer/Sprite2D")
+anim_player = NodePath("AnimationPlayer")
+anim_player_water = NodePath("AnimationPlayerWater")
+
+[node name="SpriteContainer" type="Node2D" parent="Map/Boat/ModuleVisuals" unique_id=1078531427]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Map/Boat/ModuleVisuals/SpriteContainer" unique_id=1744194474]
+position = Vector2(-32, -90)
+amount = 12
+texture = ExtResource("17_xng78")
+lifetime = 1.5
+emission_shape = 1
+emission_sphere_radius = 15.0
+gravity = Vector2(0, -100)
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_kelc7")
+color_ramp = SubResource("Gradient_yjdao")
+
+[node name="Sprite2D" type="Sprite2D" parent="Map/Boat/ModuleVisuals/SpriteContainer" unique_id=399379437]
+clip_children = 2
+position = Vector2(-6, -40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_ccyv6")
+
+[node name="Water" type="Node2D" parent="Map/Boat/ModuleVisuals/SpriteContainer/Sprite2D" unique_id=231608437]
+position = Vector2(24, 160)
+scale = Vector2(4, 4)
+
+[node name="Bubble" parent="Map/Boat/ModuleVisuals/SpriteContainer/Sprite2D/Water" unique_id=132621754 instance=ExtResource("21_hrw0s")]
+modulate = Color(0, 0.8745098, 0.8784314, 1)
+position = Vector2(-31, 32)
+scale = Vector2(0.3, 0.3)
+frame = 4
+
+[node name="Bubble2" parent="Map/Boat/ModuleVisuals/SpriteContainer/Sprite2D/Water" unique_id=978816204 instance=ExtResource("21_hrw0s")]
+modulate = Color(0, 0.8745098, 0.8784314, 1)
+position = Vector2(22, 33)
+scale = Vector2(0.3, 0.3)
+frame = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map/Boat/ModuleVisuals" unique_id=1289975425]
+libraries = {
+&"": SubResource("AnimationLibrary_lxryk")
+}
+autoplay = &"boat_float"
+
+[node name="AnimationPlayerWater" type="AnimationPlayer" parent="Map/Boat/ModuleVisuals" unique_id=1289020193]
+root_node = NodePath("../SpriteContainer")
+libraries = {
+&"": SubResource("AnimationLibrary_jkg0x")
+}
+autoplay = &"water_cover"
+
+[node name="ModuleAudio" type="Node2D" parent="Map/Boat" unique_id=1285768680 node_paths=PackedStringArray("audio_player", "audio_water_slosh", "timer")]
+script = ExtResource("20_yjdao")
+audio_player = NodePath("AudioStreamPlayer2D")
+audio_water_slosh = NodePath("WaterSlosh")
+audio_toot = ExtResource("24_w63bb")
+timer = NodePath("Timer")
+audio_finish = ExtResource("25_1pwly")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Map/Boat/ModuleAudio" unique_id=603536595]
+process_mode = 3
+stream = SubResource("AudioStreamPolyphonic_kelc7")
+autoplay = true
+bus = &"Game"
+
+[node name="WaterSlosh" type="AudioStreamPlayer2D" parent="Map/Boat/ModuleAudio" unique_id=1435060619]
+stream = ExtResource("25_a7puu")
+volume_db = -6.0
+autoplay = true
+bus = &"Game"
+
+[node name="Timer" type="Timer" parent="Map/Boat/ModuleAudio" unique_id=600499321]
+one_shot = true
+
+[node name="MapOverlay" type="Node2D" parent="." unique_id=1407754446]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=8323382 node_paths=PackedStringArray("target")]
+process_mode = 3
+position_smoothing_enabled = true
+script = ExtResource("9_jdhg8")
+target = NodePath("../Map/Boat")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1420793677 node_paths=PackedStringArray("staff_container", "gift_counter", "gift_counter_total", "progress_bar", "map", "boat_start_pos", "boat_end_pos", "boat", "game_over_menu", "anim_player")]
+layer = 4
+script = ExtResource("18_ccyv6")
+staff_container = NodePath("Staff")
+gift_counter = NodePath("Staff/GiftCounter/GiftCounter")
+gift_counter_total = NodePath("Staff/GiftCounterTotal/GiftCounterTotal")
+progress_bar = NodePath("Staff/TextureProgressBar")
+map = NodePath("../Map")
+boat_start_pos = NodePath("Staff/BoatStartPos")
+boat_end_pos = NodePath("Staff/BoatEndPos")
+boat = NodePath("Staff/Boat")
+game_over_menu = NodePath("")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="Staff" type="Node2D" parent="UI" unique_id=1533973978]
+position = Vector2(572, 569)
+scale = Vector2(0.75, 0.75)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UI/Staff" unique_id=477575988]
+offset_left = -242.0
+offset_top = -68.0
+offset_right = 270.0
+offset_bottom = 60.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+texture_under = ExtResource("18_agstb")
+texture_over = ExtResource("19_ccyv6")
+texture_progress = ExtResource("20_rxg8p")
+
+[node name="Gift" parent="UI/Staff" unique_id=1935755958 instance=ExtResource("21_hrw0s")]
+position = Vector2(-179.99998, -11.000002)
+rotation = -0.13572301
+scale = Vector2(0.39953613, 0.39953613)
+
+[node name="GiftCounter" type="Node2D" parent="UI/Staff" unique_id=380222544]
+position = Vector2(-178.66667, 0)
+
+[node name="GiftCounter" type="Label" parent="UI/Staff/GiftCounter" unique_id=1953146093]
+offset_left = -38.666683
+offset_top = -47.99998
+offset_right = 43.333317
+offset_bottom = 40.00002
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.38431373)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("24_hrw0s")
+theme_override_font_sizes/font_size = 64
+text = "22"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GiftCounterTotal" type="Node2D" parent="UI/Staff" unique_id=1866109293]
+position = Vector2(-173.33334, 36)
+
+[node name="GiftCounterTotal" type="Label" parent="UI/Staff/GiftCounterTotal" unique_id=588762246]
+offset_left = -40.000015
+offset_top = -43.99998
+offset_right = 41.999985
+offset_bottom = 44.00002
+theme_override_colors/font_color = Color(0.9978364, 0.913287, 0.72969365, 1)
+theme_override_colors/font_outline_color = Color(0.33511674, 0.19254708, 0.008241284, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("24_hrw0s")
+theme_override_font_sizes/font_size = 18
+text = "22"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boat" type="Node2D" parent="UI/Staff" unique_id=181046629]
+position = Vector2(-59.09091, -1.5151978)
+rotation = -0.090925984
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/Staff/Boat" unique_id=471549859]
+position = Vector2(-4.544922, -7.576172)
+scale = Vector2(0.06599999, 0.06599999)
+texture = ExtResource("5_ccyv6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Staff/Boat" unique_id=808150767]
+libraries = {
+&"": SubResource("AnimationLibrary_hrw0s")
+}
+autoplay = &"boat_bob"
+
+[node name="BoatStartPos" type="Node2D" parent="UI/Staff" unique_id=553327117]
+position = Vector2(-72.727264, 3.1471252e-05)
+
+[node name="BoatEndPos" type="Node2D" parent="UI/Staff" unique_id=229828204]
+position = Vector2(256.06058, 3.1471252e-05)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=14428085]
+libraries = {
+&"": SubResource("AnimationLibrary_4rd1r")
+}
+
+[node name="GameOverMenu" parent="UI" unique_id=721452580 instance=ExtResource("33_g6i0m")]
+
+[node name="State" parent="." unique_id=1145839826 instance=ExtResource("15_k6u8g")]
+layer = 8
+
+[node name="ButtonInstructions" parent="." unique_id=13185939 instance=ExtResource("30_gi08c")]
