@@ -30,7 +30,7 @@ func _on_boat_finished():
 func get_random_valid_position(rect:Rect2, avoid:Array[Node2D]) -> Vector2:
 	var max_tries := 200
 	var pos:Vector2
-	var min_dist := OneButton.config.min_dist_between_objects
+	var min_dist := Global.config.min_dist_between_objects
 	for i in range(max_tries):
 		pos = get_random_position_in_rect(rect)
 		
@@ -49,18 +49,18 @@ func get_random_position_in_rect(rect:Rect2) -> Vector2:
 	return rect.position + Vector2(randf(), randf())*rect.size
 
 func generate() -> void:
-	var num_chunks := OneButton.config.map_num_chunks
-	var num_gifts := OneButton.config.num_gifts
-	var num_obstacles := OneButton.config.num_obstacles
-	chunk_size = OneButton.config.map_chunk_size
+	var num_chunks := Global.config.map_num_chunks
+	var num_gifts := Global.config.num_gifts
+	var num_obstacles := Global.config.num_obstacles
+	chunk_size = Global.config.map_chunk_size
 	world_size = Vector2(num_chunks * chunk_size.x, chunk_size.y)
 	
 	# prepare gift types for balanced distribution
-	var num_books = max(floor(OneButton.config.mapgen_add_book_perc * num_chunks), 1)
-	if not OneButton.config.mapgen_add_books: num_books = 0
+	var num_books = max(floor(Global.config.mapgen_add_book_perc * num_chunks), 1)
+	if not Global.config.mapgen_add_books: num_books = 0
 	
-	var num_candy = max(floor(OneButton.config.mapgen_add_candy_perc * num_chunks), 1)
-	if not OneButton.config.mapgen_add_candy: num_candy = 0
+	var num_candy = max(floor(Global.config.mapgen_add_candy_perc * num_chunks), 1)
+	if not Global.config.mapgen_add_candy: num_candy = 0
 	
 	var gift_types : Array[Gift.GiftType] = []
 	for i in range(num_books):
@@ -86,7 +86,7 @@ func generate() -> void:
 	
 	ui.update_total_gifts(map_data.gifts.size())
 	
-	var edge_margin := OneButton.config.world_edge_margin
+	var edge_margin := Global.config.world_edge_margin
 	
 	# place finish
 	var finish = finish_scene.instantiate()

@@ -13,7 +13,7 @@ func get_body_speed() -> float:
 
 func _on_body_entered(body:PhysicsBody2D) -> void:
 	if body is Obstacle:
-		var speed := get_body_speed() * OneButton.config.obstacle_hit_damage_multiplier
+		var speed := get_body_speed() * Global.config.obstacle_hit_damage_multiplier
 		body.damage(speed)
 		entity.module_gifts.drop_gift()
 		entity.play_bounce_tween()

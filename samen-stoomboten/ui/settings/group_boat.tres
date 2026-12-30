@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ObgSettingGroup" load_steps=4 format=3 uid="uid://b25x7q6ei5sab"]
+[gd_resource type="Resource" script_class="SettingGroup" load_steps=4 format=3 uid="uid://b25x7q6ei5sab"]
 
-[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://one-button-framework/settings/setting_group.gd" id="1_kwrrh"]
-[ext_resource type="Script" uid="uid://cu5ytdnryre03" path="res://one-button-framework/settings/setting.gd" id="2_ibvs2"]
+[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://pq-obg/settings/setting_group.gd" id="1_kwrrh"]
+[ext_resource type="Script" uid="uid://cu5ytdnryre03" path="res://pq-obg/settings/setting.gd" id="2_ibvs2"]
 [ext_resource type="Resource" uid="uid://div38gr1juked" path="res://samen-stoomboten/ui/settings/setting_boat_speed.tres" id="3_ibvs2"]
 
 [resource]

@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func _on_timer_timeout() -> void:
 	var dist_to_boat = global_position.distance_to(map_data.boat.global_position)
-	if dist_to_boat < OneButton.config.min_dist_between_objects: 
+	if dist_to_boat < Global.config.min_dist_between_objects: 
 		plan_return()
 		return
 	
@@ -35,5 +35,5 @@ func damage(val:float) -> void:
 
 func plan_return() -> void:
 	timer.stop()
-	timer.wait_time = OneButton.config.obstacle_return_delay
+	timer.wait_time = Global.config.obstacle_return_delay
 	timer.start()

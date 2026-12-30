@@ -1,7 +1,7 @@
 extends RigidBody2D
 class_name Boat
 
-@export var player_data : ObgPlayerData
+@export var player_data : PlayerData
 @export var arrow_scene : PackedScene
 
 @export var arrow_container : Node2D
@@ -27,7 +27,7 @@ func _ready() -> void:
 	module_gifts.gifts_changed.connect(ui._on_gifts_changed)
 	moved.connect(ui._on_boat_moved)
 	
-	OneButton.input.buttons_changed.connect(_on_buttons_changed)
+	Global.input.buttons_changed.connect(_on_buttons_changed)
 	_on_buttons_changed()
 
 func _physics_process(delta: float) -> void:
@@ -44,8 +44,8 @@ func apply_debug_input() -> void:
 
 func rotate_arrows(delta: float) -> void:
 	var num_players = player_data.count()
-	var factor : float = lerp(OneButton.config.arrow_rotate_speed_factor.x, OneButton.config.arrow_rotate_speed_factor.y, num_players/8.0)
-	var speed := OneButton.config.arrow_rotate_speed_base * factor
+	var factor : float = lerp(Global.config.arrow_rotate_speed_factor.x, Global.config.arrow_rotate_speed_factor.y, num_players/8.0)
+	var speed := Global.config.arrow_rotate_speed_base * factor
 	speed *= speed_factor
 	arrow_container.rotate(speed * delta)
 
@@ -56,11 +56,11 @@ func keep_arrows_with_boat() -> void:
 	arrow_container.global_position = self.global_position
 
 func count_dirs() -> int:
-	return OneButton.config.boat_dirs_high_player_count.size()
+	return Global.config.boat_dirs_high_player_count.size()
 
 func create_arrows() -> void:
 	var num := count_dirs()
-	var arrow_radius := OneButton.config.arrow_radius
+	var arrow_radius := Global.config.arrow_radius
 	for i in range(num):
 		var a : Node2D = arrow_scene.instantiate()
 		arrow_container.add_child(a)
@@ -87,9 +87,9 @@ func _on_buttons_changed():
 	await get_tree().process_frame
 	
 	var players := player_data.players
-	var dirs_possible := OneButton.config.boat_dirs_high_player_count
-	if num_players <= 4: dirs_possible = OneButton.config.boat_dirs_low_player_count 
-	if num_players <= 2: dirs_possible = OneButton.config.boat_dirs_two_player_count
+	var dirs_possible := Global.config.boat_dirs_high_player_count
+	if num_players <= 4: dirs_possible = Global.config.boat_dirs_low_player_count 
+	if num_players <= 2: dirs_possible = Global.config.boat_dirs_two_player_count
 	var cur_player_idx := 0
 	
 	for arrow in arrows:
