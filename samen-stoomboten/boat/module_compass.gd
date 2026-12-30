@@ -18,7 +18,7 @@ func activate() -> void:
 	compass_container.show()
 	
 	timer.stop()
-	timer.wait_time = Global.config.book_compass_duration
+	timer.wait_time = OneButton.config.book_compass_duration
 	timer.start()
 
 func deactivate() -> void:
@@ -28,7 +28,7 @@ func _on_timer_timeout() -> void:
 	deactivate()
 
 func cache_compass_nodes() -> void:
-	var num : int = Global.config.max_compass_indicators
+	var num : int = OneButton.config.max_compass_indicators
 	for i in range(num):
 		var n = compass_indicator.instantiate()
 		compass_container.add_child(n)
@@ -49,9 +49,9 @@ func _physics_process(_delta: float) -> void:
 		return dist_a <= dist_b
 	)
 	
-	var radius : float = Global.config.compass_radius
+	var radius : float = OneButton.config.compass_radius
 	var gifts_to_mark := gifts_visible.slice(0, compass_nodes.size())
-	var max_dist := Global.config.compass_max_dist_to_gift
+	var max_dist := OneButton.config.compass_max_dist_to_gift
 	for i in range(gifts_to_mark.size()):
 		var gift : Gift = gifts_to_mark[i]
 		var vec_to_gift := gift.global_position - global_position

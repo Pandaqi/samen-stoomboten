@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*uid://b5unykew3rfwt"
+OneButton="*uid://b5unykew3rfwt"
 
 [display]
 
@@ -30,7 +30,7 @@ pointing/emulate_touch_from_mouse=true
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://pq-obg/localization/obg.en.translation", "res://pq-obg/localization/obg.nl.translation", "res://samen-stoomboten/localization/custom.en.translation", "res://samen-stoomboten/localization/custom.nl.translation")
+locale/translations=PackedStringArray("res://one-button-framework/localization/obg.en.translation", "res://one-button-framework/localization/obg.nl.translation", "res://samen-stoomboten/localization/custom.en.translation", "res://samen-stoomboten/localization/custom.nl.translation")
 locale/test="nl"
 locale/locale_filter_mode=0
 

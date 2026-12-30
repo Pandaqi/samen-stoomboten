@@ -24,7 +24,7 @@ func grab_gift(g:Gift) -> void:
 		entity.module_compass.activate()
 	
 	if g.is_candy():
-		entity.update_speed_factor(Global.config.candy_speed_factor)
+		entity.update_speed_factor(OneButton.config.candy_speed_factor)
 
 func drop_gift() -> void:
 	if count() <= 0: return
@@ -35,5 +35,5 @@ func drop_gift() -> void:
 	gifts_changed.emit(count())
 	map_data.gifts_collected = gifts
 	
-	var pos := entity.get_position() + Vector2.from_angle(randf() * 2 * PI) * Global.config.gift_eject_radius
+	var pos := entity.get_position() + Vector2.from_angle(randf() * 2 * PI) * OneButton.config.gift_eject_radius
 	last_gift.eject_to(entity.get_position(), pos)

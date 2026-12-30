@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func play_audio(stream:AudioStream) -> void:
 	var playback : AudioStreamPlaybackPolyphonic = audio_player.get_stream_playback()
-	playback.play_stream(stream, 0, 0, AudioManager.get_pitch_shift_semitones())
+	playback.play_stream(stream, 0, 0, ObgAudioManager.get_pitch_shift_semitones())
 
 func _process(_delta: float) -> void:
 	handle_sloshing()

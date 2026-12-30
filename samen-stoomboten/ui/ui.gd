@@ -11,7 +11,7 @@ class_name UI
 @export var boat_end_pos : Node2D
 @export var boat : Node2D
 
-@export var game_over_menu : GameOverMenu
+@export var game_over_menu : ObgGameOverMenu
 @export var anim_player : AnimationPlayer
 
 const UI_HEIGHT := 64.0
